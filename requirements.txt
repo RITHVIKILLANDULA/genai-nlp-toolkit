@@ -1,0 +1,4 @@
+# No third-party dependencies. Standard library only, Python 3.11+.
+# numpy / pandas / scikit-learn / matplotlib are intentionally NOT used --
+# the TF-IDF, cosine similarity, PageRank, logistic regression, gradient
+# descent, and ROC/AUC math are all implemented by hand in this repo.
