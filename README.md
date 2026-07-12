@@ -30,11 +30,19 @@ There are four tools:
 ## Run it
 
 ```bash
-make demo    # runs the engine and writes reports/index.html
-make test    # runs the stdlib test suite (no pytest)
+make demo       # builds the interactive Text Lab -> reports/index.html
+make analytics  # builds the static analytics dashboard -> reports/index.html
+make test       # runs the stdlib test suite (no pytest)
 ```
 
-`make demo` is just `python3 dashboard.py`. On my run it prints:
+`make demo` runs `python3 interactive.py`. This is the live demo I point people
+at: it trains the clickbait classifier once in Python, exports the learned
+vocabulary, idf, and coefficients to inline JSON, and then re-implements the
+summarizer, sentiment lexicon, TF-IDF keyword ranking, and the logistic scorer
+in vanilla JavaScript. You edit a text box and all four models recompute on
+every keystroke — no server, no libraries, and the JS output is verified to
+match the Python engine exactly. `make analytics` keeps the original static
+dashboard (`python3 dashboard.py`), which on my run prints:
 
 ```
 classifier accuracy=0.9340 auc=0.9596 vocab=196 test=106
@@ -62,8 +70,12 @@ instead of snapping to the corner.
   split.
 - `keywords.py` -- document and corpus-level TF-IDF keyword ranking.
 - `dashboard.py` -- runs all four tools on the sample inputs in `samples.py`
-  and renders the report through `dashkit.py`. Every KPI and chart on the page
-  comes from a live run; nothing is hardcoded.
+  and renders the static report through `dashkit.py`. Every KPI and chart on the
+  page comes from a live run; nothing is hardcoded.
+- `interactive.py` -- the live Text Lab. Trains the classifier, exports the
+  model plus the lexicon and stopwords to inline JSON, and ships a self-contained
+  page whose JavaScript re-implements the engine math and scores your input in
+  real time.
 
 Determinism is enforced everywhere randomness appears: the dataset generator
 and the split both take fixed seeds, so the same run produces the same numbers
